@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Moodle Quick Grader</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Moodle Quick Grader</h1>
+
+      <label class="field">
+        <span>Current Student RGU ID</span>
+        <input id="studentRguId" type="text" placeholder="Auto-detected from page" readonly />
+      </label>
+
+      <label class="field">
+        <span>Current Moodle User ID</span>
+        <input id="studentUserId" type="text" placeholder="Auto-detected from page" readonly />
+      </label>
+
+      <section class="rubric">
+        <h2>Rubric Grades</h2>
+
+        <label class="field">
+          <span>Conceptual/Logical Model & Distributed Need (Weight 3)</span>
+          <select id="rubric1" class="rubric-grade">
+            <option value="">Select</option>
+            <option value="A">A</option>
+            <option value="B">B</option>
+            <option value="C">C</option>
+            <option value="D">D</option>
+            <option value="E">E</option>
+            <option value="F">F</option>
+            <option value="N/S">N/S</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Indexing Strategies & Justification (Weight 1)</span>
+          <select id="rubric2" class="rubric-grade">
+            <option value="">Select</option>
+            <option value="A">A</option>
+            <option value="B">B</option>
+            <option value="C">C</option>
+            <option value="D">D</option>
+            <option value="E">E</option>
+            <option value="F">F</option>
+            <option value="N/S">N/S</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Sorting Resource Requirements (Weight 1)</span>
+          <select id="rubric3" class="rubric-grade">
+            <option value="">Select</option>
+            <option value="A">A</option>
+            <option value="B">B</option>
+            <option value="C">C</option>
+            <option value="D">D</option>
+            <option value="E">E</option>
+            <option value="F">F</option>
+            <option value="N/S">N/S</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Index Plans Comparison & Best Plan (Weight 3)</span>
+          <select id="rubric4" class="rubric-grade">
+            <option value="">Select</option>
+            <option value="A">A</option>
+            <option value="B">B</option>
+            <option value="C">C</option>
+            <option value="D">D</option>
+            <option value="E">E</option>
+            <option value="F">F</option>
+            <option value="N/S">N/S</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>NOSQL Types & Applications (Weight 1)</span>
+          <select id="rubric5" class="rubric-grade">
+            <option value="">Select</option>
+            <option value="A">A</option>
+            <option value="B">B</option>
+            <option value="C">C</option>
+            <option value="D">D</option>
+            <option value="E">E</option>
+            <option value="F">F</option>
+            <option value="N/S">N/S</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>New NOSQL Technology (Weight 2)</span>
+          <select id="rubric6" class="rubric-grade">
+            <option value="">Select</option>
+            <option value="A">A</option>
+            <option value="B">B</option>
+            <option value="C">C</option>
+            <option value="D">D</option>
+            <option value="E">E</option>
+            <option value="F">F</option>
+            <option value="N/S">N/S</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Hands-on MongoDB (Weight 2)</span>
+          <select id="rubric7" class="rubric-grade">
+            <option value="">Select</option>
+            <option value="A">A</option>
+            <option value="B">B</option>
+            <option value="C">C</option>
+            <option value="D">D</option>
+            <option value="E">E</option>
+            <option value="F">F</option>
+            <option value="N/S">N/S</option>
+          </select>
+        </label>
+      </section>
+
+      <label class="field">
+        <span>Calculated Final Grade</span>
+        <input id="grade" type="text" readonly placeholder="Auto-calculated from rubric" />
+      </label>
+
+      <label class="field">
+        <span>Feedback</span>
+        <textarea id="feedback" rows="5" placeholder="Type or use voice input..."></textarea>
+      </label>
+
+      <div class="row">
+        <button id="toggleMic" type="button" class="secondary">Start voice</button>
+        <span id="micStatus" class="status">Idle</span>
+      </div>
+
+      <div class="row">
+        <label class="checkbox">
+          <input id="autoSubmit" type="checkbox" checked />
+          <span>Auto submit (Save changes)</span>
+        </label>
+      </div>
+
+      <details class="sheet-settings">
+        <summary>Google Sheet Logging</summary>
+        <label class="field">
+          <span>Apps Script Webhook URL (doPost endpoint)</span>
+          <input id="sheetWebhookUrl" type="text" placeholder="https://script.google.com/macros/s/.../exec" />
+        </label>
+        <p class="hint">If set, a new row is posted after successful save.</p>
+      </details>
+
+      <button id="run" type="button" class="primary">Apply on Current Page</button>
+      <p id="message" class="message"></p>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

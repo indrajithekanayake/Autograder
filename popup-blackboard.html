@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blackboard Quick Grader</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Blackboard Quick Grader</h1>
+      <p class="lms-mode">Mark and feedback loaded from Google Sheet by UoW ID</p>
+
+      <label class="field">
+        <span>Current UoW ID</span>
+        <input id="bbUowId" type="text" placeholder="Auto-detected from page" readonly />
+      </label>
+
+      <label class="field">
+        <span>Blackboard user ID</span>
+        <input id="bbUserId" type="text" placeholder="Auto-detected from page" readonly />
+      </label>
+
+      <label class="field">
+        <span>Mark (/100)</span>
+        <input id="bbMark" type="text" placeholder="Loaded from Google Sheet" />
+      </label>
+
+      <label class="field">
+        <span>Feedback</span>
+        <textarea id="bbFeedback" rows="5" placeholder="Loaded from Google Sheet"></textarea>
+      </label>
+
+      <div class="row">
+        <label class="checkbox">
+          <input id="bbAutoSave" type="checkbox" checked />
+          <span>Auto save feedback (mark saves on Enter)</span>
+        </label>
+      </div>
+
+      <details class="sheet-settings">
+        <summary>Google Sheet lookup</summary>
+        <label class="field">
+          <span>Apps Script webhook URL (doPost endpoint)</span>
+          <input id="bbSheetWebhookUrl" type="text" placeholder="https://script.google.com/macros/s/.../exec" />
+        </label>
+        <p class="hint">Read-only lookup from your sheet. Pasting the URL loads mark and feedback for the current UoW ID.</p>
+      </details>
+
+      <button id="bbReloadSheet" type="button" class="secondary">Reload from sheet</button>
+      <button id="bbRun" type="button" class="primary">Apply on current page</button>
+
+      <section class="auto-grade">
+        <h2>Watch mode (auto next student)</h2>
+        <p class="hint">Runs on the page: sheet lookup → apply → Next Student → repeat. You can close this popup and use Stop on the page overlay.</p>
+        <label class="field">
+          <span>Pause after each student (seconds)</span>
+          <input id="bbAutoPauseSec" type="number" min="0" max="30" value="2" />
+        </label>
+        <button id="bbStartAuto" type="button" class="primary">Start auto-grade</button>
+        <button id="bbStopAuto" type="button" class="secondary" hidden>Stop auto-grade</button>
+      </section>
+
+      <section class="auto-grade recheck-grade">
+        <h2>Accuracy recheck</h2>
+        <p class="hint">Read-only pass: walks the same student list (Next Student), compares each Blackboard mark to the sheet, and reports mismatches. Run after auto-grade finishes or when you stop early.</p>
+        <button id="bbStartRecheck" type="button" class="primary">Start recheck</button>
+        <button id="bbStopRecheck" type="button" class="secondary" hidden>Stop recheck</button>
+      </section>
+
+      <p id="bbMessage" class="message"></p>
+    </main>
+
+    <script src="popup-blackboard.js"></script>
+  </body>
+</html>
